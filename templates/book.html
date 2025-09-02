@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        
+        .container {
+            width: 40%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group input[type="date"] {
+            font-size: 14px;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: lightskyblue;
+            padding: 10px;
+        }
+        .navbar a {
+            color:black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color: #005bb5;
+        }
+        header .logo {
+            font-size: 2.5rem;
+            font-weight: bolder;
+            color: lightcoral;
+            text-transform: uppercase;
+        }
+
+        header .logo span {
+            color: var(--orange);
+        }
+        .header h1 {
+            margin: 0 auto;
+        }
+        .header {
+            background-color: lightskyblue;
+            color: black;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .book {
+          
+            
+            /* Background Image Settings */
+            background-image: url('/static/images/p4.jpg');
+            /* Make sure the path is correct */
+            background-size: cover;  /* Ensures the image covers the entire section */
+            background-position: center;  /* Centers the image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+        }
+
+        
+    </style>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+</head>
+<body>
+
+    <section class="book" id="book">
+    <header class="header">
+        
+        <h1>Discover New Places With Us</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">HOME</a>
+        <a href="{{ url_for('about') }}">ABOUT</a>
+        <a href="{{ url_for('services') }}">SERVICES</a>
+        <a href="{{ url_for('contact') }}">CONTACT US</a>
+        <a href="{{ url_for('login') }}">LOGIN</a>
+        <a href="#" onclick="checkLoginBeforeBooking()">Book Now</a>  <!-- Updated Button -->
+        <a href="{{ url_for('gallery') }}">GALLERY</a>
+    </nav>
+    <div class="container">
+        <h1>Book Your Trip</h1>
+        <form action="/submit-booking" method="POST">
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <select id="destination" name="destination" required>
+                    <option value="">Select Destination</option>
+                    <option value="paris">Paris</option>
+                    <option value="new_york">New York</option>
+                    <option value="tokyo">Tokyo</option>
+                    <option value="london">London</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="members">How many members?</label>
+                <input type="number" id="members" name="members" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="arrival_date">Arrival Date</label>
+                <input type="date" id="arrival_date" name="arrival_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="leaving_date">Leaving Date</label>
+                <input type="date" id="leaving_date" name="leaving_date" required>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Book Now</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 🔹 Add JavaScript Before Closing </body> -->
+    <script>
+        function checkLoginBeforeBooking() {
+            fetch("/check-login")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        window.location.href = "/book.html";
+                    } else {
+                        alert("You must be logged in to book a trip!");
+                        window.location.href = "/login.html";
+                    }
+                });
+        }
+    </script>
+    <footer style="text-align: center; padding: 80px; background-color: lightskyblue; color:black; margin-top: 20px;">
+        <p>&copy;  ADVENTURE IS WORTH WHILE</p>
+    </footer>
+</body>
+</html>

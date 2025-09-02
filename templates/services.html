@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color:lightskyblue;
+            color:black;
+            padding: 20px;
+            text-align: center;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: lightskyblue;
+            padding: 10px;
+        }
+        .navbar a {
+            color:black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color: #005bb5;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0px 0px 10px gray;
+            border-radius: 8px;
+        }
+        .services {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .service-box {
+            padding: 20px;
+            background: lightskyblue;
+            color:black;
+            text-align: center;
+            width: 30%;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+       
+    </style>
+</head>
+<body>
+    <header class="header">
+        
+        <h1>OUR SERVICES</h1>
+    </header>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">HOME</a>
+        <a href="{{ url_for('about') }}">ABOUT</a>
+        <a href="{{ url_for('services') }}">SERVICES</a>
+        <a href="{{ url_for('contact') }}">CONTACT US</a>
+        <a href="{{ url_for('login') }}">LOGIN</a>
+        <a href="{{ url_for('book') }}">BOOK NOW</a>
+        <a href="{{ url_for('gallery') }}">GALLERY</a>
+    </nav>
+    <div class="container">
+        <h2>Services</h2>
+        <div class="services">
+            <div class="service-box"><h1>Affordable Hotels</h1>
+                <p>  we offer hotel search and booking features and provide options to filter by location, price, star rating, amenities, and reviews</p>
+            </div>
+            <div class="service-box"><h1>Safety Guide</h1>
+                <p>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, laborum repellat excepturi fugit natus unde, voluptate placeat quis repellendus dolores tempore vero asperiores, impedit vel totam possimus corrupti dignissimos doloribus officiis tenetur laudantium iure dicta suscipit explicabo. Id deserunt modi, ipsum unde repudiandae rem soluta magnam magni officia commodi libero.
+                </p>
+            </div>
+            <div class="service-box"><h1>Adventures</h1>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita id aut magnam modi voluptates est vel consequuntur provident, doloribus, corporis explicabo ipsum aliquid blanditiis aliquam. Illum debitis vero officia similique reprehenderit eum est? Enim doloremque molestiae totam est adipisci, aperiam quod necessitatibus natus, repellendus voluptates temporibus laboriosam. Suscipit, tempora id!</p>
+            </div>
+            <div class="service-box"><h1>Fastest Travel</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti a tempore minima? Dignissimos officia sint accusamus voluptates? Voluptatem, iste officia non deleniti sapiente architecto libero optio fuga suscipit maiores ipsam repudiandae, in quo quasi quisquam. Vero ipsam doloribus fugit perferendis architecto porro magni deserunt tempore non. Quibusdam dicta cupiditate hic.</p>
+            </div>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 80px; background-color:lightskyblue; color:black; margin-top: 20px;">
+        <p>&copy; ADVENTURE IS WORTH WHILE </p>
+    </footer>
+</body>
+</html>

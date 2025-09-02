@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+    <style>
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery .photo {
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* Optional: Responsive Design */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        .header {
+            background-color: lightskyblue;
+            color: black;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .logo img {
+            width: 300px;
+        }
+        .header img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        .header h1 {
+            margin: 0 auto;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: lightskyblue;
+            padding: 10px;
+        }
+        .navbar a {
+            color: black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color:#005bb5;
+        }
+        
+
+        header .logo {
+            font-size: 2.5rem;
+            font-weight: bolder;
+            color: lightcoral;
+            text-transform: uppercase;
+        }
+
+        header .logo span {
+            color: var(--orange);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        
+        <h1>Discover New Places With Us</h1>
+    </header>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">HOME</a>
+        <a href="{{ url_for('about') }}">ABOUT</a>
+        <a href="{{ url_for('services') }}">SERVICES</a>
+        <a href="{{ url_for('contact') }}">CONTACT US</a>
+        <a href="{{ url_for('login') }}">LOGIN</a>
+        <a href="{{ url_for('book') }}">BOOK NOW</a>
+        <a href="{{ url_for('gallery') }}">GALLERY</a>
+    </nav>
+    <h1 style="text-align: center; padding: 20px;">Photo Gallery</h1>
+
+    <div class="gallery">
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p2.jpg') }}" alt="Photo 1">
+        </div>
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p3.jpg') }}" alt="Photo 2">
+        </div>
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p5.jpg') }}" alt="Photo 3">
+        </div>
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p6.jpg') }}" alt="Photo 4">
+        </div>
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p10.jpg') }}" alt="Photo 5">
+        </div>
+        <div class="photo">
+            <img src="{{ url_for('static', filename='images/p12.jpg') }}" alt="Photo 6">
+        </div>
+          
+    </div>
+
+</body>
+</html>

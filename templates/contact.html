@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: lightskyblue;
+            color:black;
+            padding: 20px;
+            text-align: center;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: lightskyblue;
+            padding: 10px;
+        }
+        .navbar a {
+            color: black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color: #005bb5;
+        }
+        
+        .contact .row{
+  display: flex;
+  flex-wrap: wrap;
+  gap:1.5rem;
+  align-items: center;
+}
+
+.contact .row .image{
+  flex:1 1 35rem;
+}
+
+.contact .row .image img{
+  width:100%;
+}
+
+.contact .row form{
+  flex:1 1 50rem;
+  padding:2rem;
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+  border-radius: .5rem;
+}
+
+.contact .row form .inputBox{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.contact .row form .inputBox input, .contact .row form textarea{
+  width:50%;
+  margin:1rem 0;
+  padding:1rem;
+  font-size: 1.7rem;
+  color:#333;
+  background:#f7f7f7;
+  text-transform: none;
+}
+
+.contact .row form textarea{
+  height: 10rem;
+  resize: none;
+  width:50%;
+}
+
+    </style>
+</head>
+<body>
+    <!-- contact section starts -->
+
+<section class="contact" id="contact">
+
+    <header class="header">
+      
+        <h1>CONTACT US</h1>
+    </header>
+
+    
+    <nav class="navbar">
+      <a href="{{ url_for('home') }}">HOME</a>
+      <a href="{{ url_for('about') }}">ABOUT</a>
+      <a href="{{ url_for('services') }}">SERVICES</a>
+      <a href="{{ url_for('contact') }}">CONTACT US</a>
+      <a href="{{ url_for('login') }}">LOGIN</a>
+      <a href="{{ url_for('book') }}">BOOK NOW</a>
+      <a href="{{ url_for('gallery') }}">GALLERY</a>
+    </nav>
+ 
+
+
+
+
+        
+        <section class="book" id="book">
+        <div class="row">
+            <div class="image">
+              <img src="{{ url_for('static', filename='images/p7.jpg') }}" alt="Travel Destination" width="500">
+
+              </div>
+              <form action="{{ url_for('submit') }}" method="POST">
+                <div class="inputBox">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="inputBox">
+                    <input type="number" name="number" placeholder="Number" required>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                </div>
+                <div class="inputBox">
+                    <textarea name="message" placeholder="Message" cols="30" rows="10" required></textarea>
+                  </div>
+                  <div class="inputBox1">
+                    <input type="submit" class="btn" value="Send Message">
+                </div>
+            </form>
+            
+            
+            </div>
+  </section>
+  
+  <!-- contact section ends -->
+  
+    <footer style="text-align: center; padding: 80px; background-color:lightskyblue; color: black; margin-TOP: 20px;">
+        <p>&copy;  ADVENTURE IS WORTH WHILE</p>
+    </footer>
+</body>
+</html>
